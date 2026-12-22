@@ -1,9 +1,9 @@
 export const firebaseConfig = {
-  apiKey: "अपनी दी हुई apiKey यहाँ रखें",
+  apiKey: "YOUR_FIREBASE_API_KEY",
   authDomain: "star-cable-network-ott.firebaseapp.com",
   projectId: "star-cable-network-ott",
   storageBucket: "star-cable-network-ott.firebasestorage.app",
   messagingSenderId: "682030983628",
-  appId: "अपनी दी हुई appId यहाँ रखें",
+  appId: "1:682030983628:web:17684cf2a190b9ec421569",
   measurementId: "G-2BDJ8LFQGP"
 };
