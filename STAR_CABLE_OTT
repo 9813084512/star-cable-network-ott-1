@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STAR CABLE NETWORK OTT</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2>⭐ STAR CABLE NETWORK</h2>
+  <p>MOVIES & WEB SERIES</p>
+</header>
+
+<section class="login">
+  <h2>Welcome to STAR OTT</h2>
+  <p>Customer Login</p>
+  <input id="customerId" placeholder="Customer ID">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="login()">LOGIN</button>
+  <p id="message"></p>
+</section>
+
+<nav>
+  <button onclick="showCategory('all')">Home</button>
+  <button onclick="showCategory('movie')">Movies</button>
+  <button onclick="showCategory('series')">Web Series</button>
+</nav>
+
+<main>
+  <h2>Featured Movies</h2>
+  <div id="content">
+    Login करने के बाद कंटेंट दिखाई देगा।
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

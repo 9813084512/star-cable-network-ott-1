@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STAR CABLE NETWORK OTT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h2>⭐ STAR CABLE NETWORK</h2>
+    <p>MOVIES & WEB SERIES</p>
+  </header>
+
+  <section class="login">
+    <h2>Customer Login</h2>
+
+    <input
+      type="email"
+      id="customerId"
+      placeholder="Registered Email"
+      autocomplete="username">
+
+    <input
+      type="password"
+      id="password"
+      placeholder="Password"
+      autocomplete="current-password">
+
+    <button type="button" onclick="login()">Login</button>
+    <button type="button" onclick="resetPassword()">Forgot Password?</button>
+
+    <p id="message"></p>
+  </section>
+
+  <nav>
+    <button type="button" onclick="showCategory('all')">Home</button>
+    <button type="button" onclick="showCategory('movie')">Movies</button>
+    <button type="button" onclick="showCategory('series')">Web Series</button>
+  </nav>
+
+  <main>
+    <h2>Featured Movies & Web Series</h2>
+
+    <div id="content">
+      Login करने के बाद कंटेंट दिखाई देगा।
+    </div>
+  </main>
+
+  <footer>
+    <p>© STAR CABLE NETWORK OTT</p>
+    <p>Only for STAR CABLE NETWORK Customers</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+
+  <!-- Google TV Remote Navigation -->
+  <script>
+    document.addEventListener("keydown", function(event) {
+      const keys = [
+        "ArrowUp",
+        "ArrowDown",
+        "ArrowLeft",
+        "ArrowRight",
+        "Enter"
+      ];
+
+      if (!keys.includes(event.key)) return;
+
+      const elements = Array.from(
+        document.querySelectorAll(
+          "button, input, video, [tabindex='0']"
+        )
+      ).filter(el => {
+        return el.offsetParent !== null && !el.disabled;
+      });
+
+      const current = document.activeElement;
+      let index = elements.indexOf(current);
+
+      if (event.key === "Enter") {
+        if (current && current.tagName === "BUTTON") {
+          current.click();
+        }
+        return;
+      }
+
+      if (index < 0) {
+        elements[0]?.focus();
+        return;
+      }
+
+      if (event.key === "ArrowRight" ||
+          event.key === "ArrowDown") {
+        index = (index + 1) % elements.length;
+      }
+
+      if (event.key === "ArrowLeft" ||
+          event.key === "ArrowUp") {
+        index = (index - 1 + elements.length) % elements.length;
+      }
+
+      elements[index]?.focus();
+      event.preventDefault();
+    });
+  </script>
+
+</body>
+</html>
