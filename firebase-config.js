@@ -1,5 +1,5 @@
 export const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
+  apiKey: "AIzaSyD9OnROLgfr19Z4BxnJbfY6jNrNkBzvwnQ
   authDomain: "star-cable-network-ott.firebaseapp.com",
   projectId: "star-cable-network-ott",
   storageBucket: "star-cable-network-ott.firebasestorage.app",
