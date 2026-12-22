@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>STAR CABLE NETWORK | Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header><div><h1>⭐ STAR CABLE NETWORK</h1><p>OTT Admin Panel</p></div><a href="./">Customer Website</a></header>
+<main>
+  <section id="loginCard" class="panel narrow">
+    <h2>Admin Login</h2>
+    <form id="loginForm">
+      <label>Admin Gmail<input id="email" type="email" value="dahiyabantu@gmail.com" required autocomplete="username"></label>
+      <label>Password<input id="password" type="password" required autocomplete="current-password"></label>
+      <button>Login</button>
+    </form><p id="loginMsg" class="msg"></p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="top panel"><div><h2>Admin Dashboard</h2><p id="who"></p></div><button id="logout" class="secondary">Logout</button></div>
+    <nav>
+      <button data-tab="overview">Dashboard</button>
+      <button data-tab="customers">Customers</button>
+      <button data-tab="payments">Payments</button>
+      <button data-tab="plans">Recharge Plans</button>
+    </nav>
+    <section id="overview" class="tab panel">
+      <h2>Overview</h2><div class="stats">
+        <article><span>Total Customers</span><b id="totalCustomers">—</b></article>
+        <article><span>Active Customers</span><b id="activeCustomers">—</b></article>
+        <article><span>Pending Payments</span><b id="pendingPayments">—</b></article>
+      </div><button id="refresh">Refresh Dashboard</button><p id="overviewMsg" class="msg"></p>
+    </section>
+
+    <section id="customers" class="tab panel" hidden>
+      <h2>Customer Management</h2>
+      <form id="customerForm" class="grid">
+        <label>Customer Name<input id="cName" required></label>
+        <label>Customer ID / Gmail<input id="cEmail" type="email" required></label>
+        <label>Mobile Number<input id="cMobile" inputmode="numeric"></label>
+        <label>Temporary Password<input id="cPassword" type="password" minlength="8" required></label>
+        <label>Plan ID<input id="cPlan" placeholder="Plans tab से Plan ID डालें"></label>
+        <button>Create Customer</button>
+      </form>
+      <p class="hint">ग्राहक को अस्थायी पासवर्ड सुरक्षित तरीके से दें और पहली बार लॉगिन के बाद बदलवाएँ।</p>
+      <div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Validity</th><th>Action</th></tr></thead><tbody id="customerRows"></tbody></table></div>
+      <p id="customerMsg" class="msg"></p>
+    </section>
+
+    <section id="payments" class="tab panel" hidden>
+      <h2>UPI Payment Approval</h2>
+      <button id="loadPayments" class="secondary">Load Payments</button>
+      <div class="tablewrap"><table><thead><tr><th>Customer UID</th><th>Amount</th><th>UTR</th><th>Status</th><th>Action</th></tr></thead><tbody id="paymentRows"></tbody></table></div>
+      <p id="paymentMsg" class="msg"></p>
+    </section>
+
+    <section id="plans" class="tab panel" hidden>
+      <h2>Recharge Plans</h2>
+      <form id="planForm" class="grid">
+        <label>Plan Name<input id="pName" placeholder="30 Days" required></label>
+        <label>Price (₹)<input id="pPrice" type="number" min="1" required></label>
+        <label>Validity (Days)<input id="pDays" type="number" min="1" required></label>
+        <button>Create Plan</button>
+      </form>
+      <div class="tablewrap"><table><thead><tr><th>Plan ID</th><th>Name</th><th>Price</th><th>Days</th><th>Active</th></tr></thead><tbody id="planRows"></tbody></table></div>
+      <p id="planMsg" class="msg"></p>
+    </section>
+  </section>
+</main>
+<script type="module" src="admin.js"></script>
+</body></html>
